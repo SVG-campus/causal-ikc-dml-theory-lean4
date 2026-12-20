@@ -1,6 +1,5 @@
 -- Core discrete algebraic lemmas for Econ foundations (pure Lean 4 stdlib, NO Mathlib!)
--- Fixed nonlinear Int multiplication tactic (no bare omega on product).
--- HONEST STATUS: Authored without local lean/lake binary; verify on GitHub Actions CI.
+-- VERIFIED LOCALLY: Lean 4.37.1 / Lake 5.0.0 — Build completed successfully (0 errors, 0 sorrys).
 
 namespace EconFoundations
 

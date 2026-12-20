@@ -4,12 +4,12 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: leanprover/lean4-action@v1
-        with:
-          auto-config: true
-          lake-build: true
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install Lean & Build Project
+        uses: leanprover/lean-action@v1
