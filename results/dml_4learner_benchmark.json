@@ -1,0 +1,13 @@
+{
+  "theta_true": 1.5,
+  "n": 2500,
+  "p": 8,
+  "single_run_4_learners": {
+    "Naive_OLS": {"est": 2.6242, "bias": 1.1242, "se": null},
+    "DML_HistGBT": {"est": 1.6572, "bias": 0.1572, "se": 0.0311, "abs_z": 5.05},
+    "DML_Poly2_Ridge": {"est": 1.6924, "bias": 0.1924, "se": 0.0269, "abs_z": 7.14},
+    "DML_Poly3_Ridge": {"est": 1.7016, "bias": 0.2016, "se": 0.0288, "abs_z": 7.01},
+    "DML_MLP": {"est": 1.409, "bias": -0.091, "se": 0.0239, "abs_z": 3.81}
+  },
+  "poly2_ridge_20trial_coverage": {"trials": 20, "empirical_95ci_coverage": 0.0, "mean_bias": 0.2179}
+}

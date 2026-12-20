@@ -1,0 +1,5 @@
+{
+  "trials": 20,
+  "misspecified_poly2_p8": {"coverage_95ci": 0.0, "mean_bias": 0.2046},
+  "smooth_rbf_kernel_active4": {"coverage_95ci": 0.0, "mean_bias": 0.1144}
+}
