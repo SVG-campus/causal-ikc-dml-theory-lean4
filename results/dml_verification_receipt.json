@@ -1,0 +1,13 @@
+{
+  "method": "5-Fold Cross-Fitted DML (HistGBT, Chernozhukov et al. 2018/2022)",
+  "n_obs": 3000,
+  "p_dim": 10,
+  "theta_true": 1.5,
+  "naive_ols_est": 2.6298,
+  "naive_ols_bias": 1.1298,
+  "dml_est": 1.7008,
+  "dml_se": 0.0457,
+  "dml_bias": 0.2008,
+  "bias_reduction_pct": 82.2,
+  "z_score_vs_true": 4.4
+}
