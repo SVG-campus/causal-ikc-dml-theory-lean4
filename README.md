@@ -21,3 +21,9 @@ Formalizes core economic-theory and econometrics guarantees in **Lean 4.37.1 + M
 ## Theory Note & Figure
 - **KaTeX Theory Note PDF:** [`docs/causal_dml_ikc_lean4_mathlib_KaTeX.pdf`](docs/causal_dml_ikc_lean4_mathlib_KaTeX.pdf)
 - **Figure:** `figures/fig1_dml_4learner_and_bias.png`
+
+## X20: N04 AI-Compute 2-Sector General Equilibrium Brief (`C1` Prototype)
+- **KaTeX Research Brief PDF (visually QA'd):** [`docs/n04_ai_compute_ge_brief_KaTeX.pdf`](docs/n04_ai_compute_ge_brief_KaTeX.pdf)
+- **Code & Receipt:** `code/n04_ai_compute_ge_prototype.py` → `results/n04_ai_compute_ge_prototype.json`
+- **Figure:** `figures/fig2_n04_ai_compute_ge.png`
+- **Key equilibrium result (Banach residual `9.3e-11`):** Under gross substitutes (`σ = 1.8`), expanding AI compute lowers labor share (`0.784 → 0.689`) while raising aggregate output (`1.275 → 1.452`).
