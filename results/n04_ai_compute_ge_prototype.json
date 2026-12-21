@@ -1,0 +1,79 @@
+{
+  "complements_sigma_0.6": [
+    {
+      "sigma": 0.6,
+      "A_A": 1.0,
+      "K_C": 1.0,
+      "L_A_share": 0.3887,
+      "gdp": 1.1115,
+      "labor_share": 0.8997,
+      "compute_share": 0.1003,
+      "rental_rate_compute": 0.1115,
+      "iters": 86,
+      "banach_res_inf": 9.84e-11
+    },
+    {
+      "sigma": 0.6,
+      "A_A": 1.0,
+      "K_C": 2.0,
+      "L_A_share": 0.4081,
+      "gdp": 1.0762,
+      "labor_share": 0.9292,
+      "compute_share": 0.0708,
+      "rental_rate_compute": 0.0381,
+      "iters": 85,
+      "banach_res_inf": 9.38e-11
+    },
+    {
+      "sigma": 0.6,
+      "A_A": 1.0,
+      "K_C": 5.0,
+      "L_A_share": 0.4256,
+      "gdp": 1.0443,
+      "labor_share": 0.9575,
+      "compute_share": 0.0425,
+      "rental_rate_compute": 0.0089,
+      "iters": 84,
+      "banach_res_inf": 8.8e-11
+    }
+  ],
+  "substitutes_sigma_1.8": [
+    {
+      "sigma": 1.8,
+      "A_A": 1.0,
+      "K_C": 1.0,
+      "L_A_share": 0.2987,
+      "gdp": 1.2752,
+      "labor_share": 0.7842,
+      "compute_share": 0.2158,
+      "rental_rate_compute": 0.2752,
+      "iters": 131,
+      "banach_res_inf": 9.67e-11
+    },
+    {
+      "sigma": 1.8,
+      "A_A": 1.0,
+      "K_C": 2.0,
+      "L_A_share": 0.2595,
+      "gdp": 1.3463,
+      "labor_share": 0.7428,
+      "compute_share": 0.2572,
+      "rental_rate_compute": 0.1732,
+      "iters": 146,
+      "banach_res_inf": 9.34e-11
+    },
+    {
+      "sigma": 1.8,
+      "A_A": 1.0,
+      "K_C": 5.0,
+      "L_A_share": 0.2014,
+      "gdp": 1.452,
+      "labor_share": 0.6887,
+      "compute_share": 0.3113,
+      "rental_rate_compute": 0.0904,
+      "iters": 170,
+      "banach_res_inf": 9.43e-11
+    }
+  ],
+  "claim_ceiling": "C1 (stylized 2-sector GE fixed-point prototype; Acemoglu-Restrepo / Korinek-style intuition)"
+}
