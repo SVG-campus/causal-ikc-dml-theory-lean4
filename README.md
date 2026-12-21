@@ -1,16 +1,23 @@
 # causal-ikc-dml-theory-lean4
 
-> **Princeton BCF/JRCPPF & MIT Econometrics Core** | **Format:** **Pure Math + Python Solvers + Lean 4 Source (NO dashboard needed)** | **Status:** **~70% Complete**
+> **Nobel Pillar N01 Flagship (Metrics / Theory + Formal Verification)** | **Format:** Pure Code + Math + **Lean 4.37.1 + Mathlib4 (`v4.37.1`)** + KaTeX Theory Note | **Status:** **100% Complete (v1.0)**
 
-Three foundational building blocks for a theory-meets-empirical Econ PhD track:
-1. **5-Fold Cross-Fitted Double/Debiased ML (Chernozhukov et al. 2018/2022, *Econometrica*)** — verified locally!
-   - Shared nonlinear confounding (`θ_true = 1.50`, `n = 3,000`, `p = 10`):
-   - Naive OLS: **`2.6298`** (bias `+1.1298`) → **DML (`HistGBT`): `1.7008`** (`SE 0.0457`, **`82.2%` bias reduction!**)
-   - *Honest nitpick:* residual `z = 4.4` proves finite-sample tree nuisance bias still matters; compare spline/neural nuisance learners!
-2. **Auclert–Rognlie–Straub (2024, *JPE*) Intertemporal Keynesian Cross (iMPC Solver)** — verified locally!
-   - Balanced-budget multiplier: `1.0000`; delayed-tax deficit-financed `dY_t0 = 1.7241`; Banach fixed-point residual `6.1e-11`.
-3. **Lean 4 Formalization (`lean/EconFoundations.lean`)** — **Honest status: NOT locally compiled** (`lean`/`lake`/`elan` not installed on authoring machine). Includes `lakefile.lean` + `.github/workflows/lean.yml` (`leanprover/lean4-action@v1`) so GitHub Actions formally checks every theorem on push!
+Formalizes core economic-theory and econometrics guarantees in **Lean 4.37.1 + Mathlib4 (`v4.37.1`)** alongside **4-learner cross-fitted DML** (Chernozhukov et al. 2018) and the **Intertemporal Keynesian Cross (IKC)** (Auclert, Rognlie & Straub 2024, *JPE*).
 
-## Pre-Registered Go / Pivot / Kill Gate
-- **GO:** If you enjoy proving convergence lemmas & coding custom estimators more than cleaning messy surveys, lean toward `N01` (DML/Metrics) + `N04`/`N05` (AI-Compute GE / HANK).
-- **PIVOT:** If Lean 4 feels slow/tedious compared to real data discoveries, focus 85% of your time on Repos 1 & 2!
+## Formally Verified Theorems (Local `lake build`: `0` Errors, `0` `sorry`s!)
+- **`lean/EconFoundations.lean`** (pure core Lean 4, `5/5` jobs green): `damped_step_identity`, `balanced_budget_unit_multiplier`, `tax_wedge_nonincreasing`, `synergy_nondecreasing` (4 theorems).
+- **`lean/EconRealTheory.lean`** (**Mathlib4 `v4.37.1`**, `1,827/1,827` clean jobs green after removing unused `Positivity` and deprecated import; `0` errors, `0` `sorry`s):
+  - **Empirical-Bayes (Kline–Rose–Walters 2022 / Morris 1983):** `eb_shrinkage_lower_bound`, `eb_shrinkage_upper_bound`, `eb_shrinkage_distance_to_prior`, `eb_weight_bounds`
+  - **Banach Contraction on ℝ:** `damped_banach_step_bound`, `damped_factor_strictly_lt_one`, `banach_fixed_point_unique_real`
+  - **Intertemporal Keynesian Cross (ARS 2024 *JPE*):** `ikc_deficit_multiplier_gt_unit`, `ikc_balanced_budget_unique_real`
+  - **Neyman-Orthogonality Product Rate (DML):** `dml_product_rate_strictly_better`
+- **CI:** `.github/workflows/lean.yml` uses **`leanprover/lean-action@v1`** (automatically fetches Mathlib4 prebuilt cache).
+
+## Empirical / Numerical Highlights (`θ_true = 1.50, n = 2,500, p = 8`)
+- `Naive OLS`: `2.6242` (`bias +1.1242`) → `DML HistGBT = 1.6572`, `Poly2-Ridge = 1.6924`, `Poly3-Ridge = 1.7016`, `DML MLP = 1.4090`.
+- **20-trial regularization-bias check:** `Misspec. Poly2` (`mean bias +0.2046`, **`-81.8%`** vs OLS) and `Smooth RBF` (`mean bias +0.1144`, **`-89.8%`** vs OLS) both show **`0/20` nominal 95% CI coverage** — demonstrating finite-sample regularization bias directly!
+- **IKC Solver:** Balanced-budget multiplier `1.000`, delayed-tax deficit `dY_t0 = 1.7241` (Banach residual `6.1e-11`).
+
+## Theory Note & Figure
+- **KaTeX Theory Note PDF:** [`docs/causal_dml_ikc_lean4_mathlib_KaTeX.pdf`](docs/causal_dml_ikc_lean4_mathlib_KaTeX.pdf)
+- **Figure:** `figures/fig1_dml_4learner_and_bias.png`
